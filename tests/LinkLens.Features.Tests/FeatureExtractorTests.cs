@@ -106,4 +106,23 @@ public class FeatureExtractorTests
         Assert.Equal(without.Length, withWww.Length);
         Assert.Equal(without.SubdomainCount, withWww.SubdomainCount);
     }
+
+    [Fact]
+    public void Host_length_ignores_scheme_www_and_path()
+    {
+        UrlFeatures? features = _extractor.Extract("https://www.google.com/search/maps");
+
+        Assert.NotNull(features);
+        Assert.Equal(10, features.HostLength);
+    }
+
+    [Fact]
+    public void Suspicious_word_in_path_is_not_in_host()
+    {
+        UrlFeatures? features = _extractor.Extract("https://google.com/secure/account");
+
+        Assert.NotNull(features);
+        Assert.True(features.HasSuspiciousWord);
+        Assert.False(features.HasSuspiciousWordInHost);
+    }
 }

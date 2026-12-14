@@ -10,4 +10,8 @@ public class UrlFeatures
     public int HyphenCount { get; set; }
     public bool HasSuspiciousWord { get; set; }
     public bool UsesPlainHttp { get; set; }
+
+    // Measured on the host only, for the ML model.
+    public int HostLength { get; set; }
+    public bool HasSuspiciousWordInHost { get; set; }
 }

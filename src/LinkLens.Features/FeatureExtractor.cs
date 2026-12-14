@@ -61,6 +61,12 @@ public class FeatureExtractor
         features.HasSuspiciousWord = SuspiciousWords.Any(
             word => text.Contains(word, StringComparison.OrdinalIgnoreCase));
 
+        // The host without "www." or the path.
+        string host = string.Join('.', labels);
+        features.HostLength = host.Length;
+        features.HasSuspiciousWordInHost = SuspiciousWords.Any(
+            word => host.Contains(word, StringComparison.OrdinalIgnoreCase));
+
         // Check what was actually pasted, not the "http://" added above.
         features.UsesPlainHttp = input.Trim().StartsWith("http://", StringComparison.OrdinalIgnoreCase);
 
