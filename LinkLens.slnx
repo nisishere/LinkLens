@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LinkLens.Api/LinkLens.Api.csproj" />
+    <Project Path="src/LinkLens.Features/LinkLens.Features.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LinkLens.Features.Tests/LinkLens.Features.Tests.csproj" />
+  </Folder>
+</Solution>

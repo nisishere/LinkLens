@@ -1,0 +1,4 @@
+POST http://localhost:5215/api/checks
+Content-Type: application/json
+
+{ "url": "https://example.com" }
