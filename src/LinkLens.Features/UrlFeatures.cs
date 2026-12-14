@@ -12,6 +12,8 @@ public class UrlFeatures
     public bool UsesPlainHttp { get; set; }
 
     // Measured on the host only, for the ML model.
+    // Host is used to group links when splitting the data. The model does not learn from it.
+    public string Host { get; set; } = "";
     public int HostLength { get; set; }
     public bool HasSuspiciousWordInHost { get; set; }
 }

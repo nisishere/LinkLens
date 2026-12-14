@@ -63,6 +63,7 @@ public class FeatureExtractor
 
         // The host without "www." or the path.
         string host = string.Join('.', labels);
+        features.Host = host.ToLowerInvariant();
         features.HostLength = host.Length;
         features.HasSuspiciousWordInHost = SuspiciousWords.Any(
             word => host.Contains(word, StringComparison.OrdinalIgnoreCase));
