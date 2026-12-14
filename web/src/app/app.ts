@@ -4,6 +4,7 @@ import { Component, inject, signal } from '@angular/core';
 interface CheckResult {
   url: string;
   score: number;
+  modelPercent: number;
   reasons: string[];
 }
 

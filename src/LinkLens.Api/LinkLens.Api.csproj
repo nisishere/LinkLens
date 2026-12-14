@@ -4,6 +4,15 @@
     <ProjectReference Include="..\LinkLens.Features\LinkLens.Features.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.FastTree" Version="6.0.0" />
+  </ItemGroup>
+
+  <!-- Copy the trained model next to the app when it builds. -->
+  <ItemGroup>
+    <None Include="..\..\models\linklens.zip" Link="models\linklens.zip" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

@@ -1,3 +1,4 @@
+using LinkLens.Api.Ml;
 using LinkLens.Api.Models;
 using LinkLens.Features;
 using Microsoft.AspNetCore.Mvc;
@@ -12,10 +13,13 @@ public class ChecksController : ControllerBase
 
     private readonly RiskScorer _scorer;
 
-    public ChecksController(FeatureExtractor extractor, RiskScorer scorer)
+    private readonly PhishingModel _model;
+
+    public ChecksController(FeatureExtractor extractor, RiskScorer scorer, PhishingModel model)
     {
         _extractor = extractor;
         _scorer = scorer;
+        _model = model;
     }
 
     [HttpPost]
@@ -33,6 +37,7 @@ public class ChecksController : ControllerBase
         result.Url = request.Url!;
         result.Score = risk.Score;
         result.Reasons = risk.Reasons;
+        result.ModelPercent = (int)Math.Round(_model.Predict(features) * 100);
 
         return Ok(result);
     }

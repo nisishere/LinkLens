@@ -26,7 +26,7 @@ describe('App', () => {
     buttons[1].click();
     TestBed.inject(HttpTestingController)
       .expectOne('/api/checks')
-      .flush({ url: 'http://192.168.1.1/login', score: 55, reasons: ['A reason'] });
+      .flush({ url: 'http://192.168.1.1/login', score: 55, modelPercent: 72, reasons: ['A reason'] });
     await fixture.whenStable();
 
     expect(fixture.nativeElement.querySelector('h2')?.textContent).toContain('Medium risk');
