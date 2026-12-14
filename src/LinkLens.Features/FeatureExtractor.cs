@@ -5,6 +5,18 @@ public class FeatureExtractor
     private static readonly string[] SuspiciousWords =
         { "login", "signin", "verify", "secure", "account", "update" };
 
+    // Brand names and the domains that really belong to them.
+    private static readonly Dictionary<string, string[]> Brands = new()
+    {
+        { "google", new[] { "google.com", "google.co.uk", "google.co.in" } },
+        { "paypal", new[] { "paypal.com", "paypal.co.uk" } },
+        { "amazon", new[] { "amazon.com", "amazon.co.uk", "amazon.in" } },
+        { "apple", new[] { "apple.com" } },
+        { "microsoft", new[] { "microsoft.com" } },
+        { "facebook", new[] { "facebook.com" } },
+        { "netflix", new[] { "netflix.com" } }
+    };
+
     // Returns null if the text is not a usable http or https link.
     public UrlFeatures? Extract(string? input)
     {
@@ -67,6 +79,20 @@ public class FeatureExtractor
         features.HostLength = host.Length;
         features.HasSuspiciousWordInHost = SuspiciousWords.Any(
             word => host.Contains(word, StringComparison.OrdinalIgnoreCase));
+
+        // A brand name on a site that does not belong to any listed brand.
+        bool isBrandSite = Brands.Values.SelectMany(domains => domains)
+            .Any(domain => features.Host == domain || features.Host.EndsWith("." + domain));
+
+        if (!isBrandSite)
+        {
+            string? brand = Brands.Keys.FirstOrDefault(name => features.Host.Contains(name));
+            if (brand != null)
+            {
+                features.HasBrandInWrongPlace = true;
+                features.MisusedBrand = brand;
+            }
+        }
 
         // Check what was actually pasted, not the "http://" added above.
         features.UsesPlainHttp = input.Trim().StartsWith("http://", StringComparison.OrdinalIgnoreCase);

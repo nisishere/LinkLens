@@ -22,11 +22,10 @@
 
   @if (result(); as r) {
     <section>
-      <h2 [class.high]="r.score >= 60" [class.medium]="r.score >= 30 && r.score < 60">
-        {{ riskLevel(r.score) }}
-      </h2>
+      @let level = riskLevel(r);
+      <h2 [class.high]="level === 3" [class.medium]="level === 2">{{ riskLabel(level) }}</h2>
       <p>Rule score: {{ r.score }} / 100</p>
-      <p>Model estimate: {{ r.modelPercent }}% likely phishing</p>
+      <p>Model estimate: {{ modelText(r.modelPercent) }} likely phishing</p>
       <ul>
         @for (reason of r.reasons; track reason) {
           <li>{{ reason }}</li>

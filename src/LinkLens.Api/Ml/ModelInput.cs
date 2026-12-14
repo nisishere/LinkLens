@@ -9,4 +9,5 @@ public class ModelInput
     public float HostIsIpAddress { get; set; }
     public float HasPunycode { get; set; }
     public float HasSuspiciousWordInHost { get; set; }
+    public float HasBrandInWrongPlace { get; set; }
 }

@@ -22,7 +22,8 @@ var pipeline = ml.Transforms.Concatenate("Features",
         nameof(LinkRow.HyphenCount),
         nameof(LinkRow.HostIsIpAddress),
         nameof(LinkRow.HasPunycode),
-        nameof(LinkRow.HasSuspiciousWordInHost))
+        nameof(LinkRow.HasSuspiciousWordInHost),
+        nameof(LinkRow.HasBrandInWrongPlace))
     .Append(ml.BinaryClassification.Trainers.FastTree(
         labelColumnName: nameof(LinkRow.IsPhishing),
         featureColumnName: "Features"));

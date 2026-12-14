@@ -9,6 +9,7 @@ public class LinkRow
     [LoadColumn(3)] public float HostIsIpAddress { get; set; }
     [LoadColumn(4)] public float HasPunycode { get; set; }
     [LoadColumn(5)] public float HasSuspiciousWordInHost { get; set; }
-    [LoadColumn(6)] public bool IsPhishing { get; set; }
-    [LoadColumn(7)] public string Host { get; set; } = "";
+    [LoadColumn(6)] public float HasBrandInWrongPlace { get; set; }
+    [LoadColumn(7)] public bool IsPhishing { get; set; }
+    [LoadColumn(8)] public string Host { get; set; } = "";
 }

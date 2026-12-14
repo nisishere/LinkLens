@@ -125,4 +125,23 @@ public class FeatureExtractorTests
         Assert.True(features.HasSuspiciousWord);
         Assert.False(features.HasSuspiciousWordInHost);
     }
+
+    [Fact]
+    public void Flags_brand_on_another_site()
+    {
+        UrlFeatures? features = _extractor.Extract("https://google.com.example.net");
+
+        Assert.NotNull(features);
+        Assert.True(features.HasBrandInWrongPlace);
+        Assert.Equal("google", features.MisusedBrand);
+    }
+
+    [Fact]
+    public void Allows_real_brand_subdomain()
+    {
+        UrlFeatures? features = _extractor.Extract("https://mail.google.com");
+
+        Assert.NotNull(features);
+        Assert.False(features.HasBrandInWrongPlace);
+    }
 }

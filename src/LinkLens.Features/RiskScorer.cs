@@ -17,6 +17,11 @@ public class RiskScorer
             Add(result, 30, "Text before an @ can hide where the link really goes.");
         }
 
+        if (features.HasBrandInWrongPlace)
+        {
+            Add(result, 35, $"The link mentions {features.MisusedBrand}, but {features.Host} is not its official website.");
+        }
+
         if (features.HasPunycode)
         {
             Add(result, 25, "The domain uses characters that can imitate other letters.");

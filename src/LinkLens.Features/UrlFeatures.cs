@@ -16,4 +16,6 @@ public class UrlFeatures
     public string Host { get; set; } = "";
     public int HostLength { get; set; }
     public bool HasSuspiciousWordInHost { get; set; }
+    public bool HasBrandInWrongPlace { get; set; }
+    public string MisusedBrand { get; set; } = "";
 }

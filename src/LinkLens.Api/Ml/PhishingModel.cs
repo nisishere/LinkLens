@@ -25,6 +25,7 @@ public class PhishingModel
         input.HostIsIpAddress = features.HostIsIpAddress ? 1 : 0;
         input.HasPunycode = features.HasPunycode ? 1 : 0;
         input.HasSuspiciousWordInHost = features.HasSuspiciousWordInHost ? 1 : 0;
+        input.HasBrandInWrongPlace = features.HasBrandInWrongPlace ? 1 : 0;
 
         // A PredictionEngine can handle only one request at a time.
         lock (_lock)

@@ -31,4 +31,23 @@ describe('App', () => {
 
     expect(fixture.nativeElement.querySelector('h2')?.textContent).toContain('Medium risk');
   });
+
+  it('raises the level and hides 100% when the model is very confident', async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    fixture.nativeElement.querySelectorAll('.examples button')[2].click();
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/checks')
+      .flush({ url: 'x', score: 40, modelPercent: 100, reasons: ['A reason'] });
+    await fixture.whenStable();
+
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('High risk');
+    expect(text).toContain('over 99% likely phishing');
+  });
 });

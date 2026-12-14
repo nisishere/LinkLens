@@ -25,11 +25,27 @@ export class App {
     'https://paypal.com@secure-login-verify.example.com',
   ];
 
-  protected riskLevel(score: number): string {
-    if (score >= 60) return 'High risk';
-    if (score >= 30) return 'Medium risk';
-    if (score > 0) return 'Low risk';
-    return 'No warning signs found';
+  // 0 = no signs, 1 = low, 2 = medium, 3 = high.
+  // The model can raise the level by one, but never lower it.
+  protected riskLevel(result: CheckResult): number {
+    let level = 0;
+    if (result.score >= 60) level = 3;
+    else if (result.score >= 30) level = 2;
+    else if (result.score > 0) level = 1;
+
+    if (result.modelPercent >= 80) level = Math.min(level + 1, 3);
+    return level;
+  }
+
+  protected riskLabel(level: number): string {
+    return ['No warning signs found', 'Low risk', 'Medium risk', 'High risk'][level];
+  }
+
+  // A model is never completely certain, so avoid showing 0% or 100%.
+  protected modelText(percent: number): string {
+    if (percent >= 100) return 'over 99%';
+    if (percent <= 0) return 'under 1%';
+    return `${percent}%`;
   }
 
   protected check(event: Event, url: string): void {
