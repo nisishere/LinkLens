@@ -50,4 +50,48 @@ public class FeatureExtractorTests
 
         Assert.Null(features);
     }
+
+    [Fact]
+    public void Counts_hyphens_in_host_only()
+    {
+        UrlFeatures? features = _extractor.Extract("https://pay-pal-help.example.com/a-b");
+
+        Assert.NotNull(features);
+        Assert.Equal(2, features.HyphenCount);
+    }
+
+    [Fact]
+    public void Flags_suspicious_word()
+    {
+        UrlFeatures? features = _extractor.Extract("https://example.com/VERIFY");
+
+        Assert.NotNull(features);
+        Assert.True(features.HasSuspiciousWord);
+    }
+
+    [Fact]
+    public void Flags_http_when_it_was_pasted()
+    {
+        UrlFeatures? features = _extractor.Extract("http://example.com");
+
+        Assert.NotNull(features);
+        Assert.True(features.UsesPlainHttp);
+    }
+
+    [Fact]
+    public void Does_not_flag_http_when_no_scheme_was_pasted()
+    {
+        UrlFeatures? features = _extractor.Extract("example.com");
+
+        Assert.NotNull(features);
+        Assert.False(features.UsesPlainHttp);
+    }
+
+    [Fact]
+    public void Rejects_single_word()
+    {
+        UrlFeatures? features = _extractor.Extract("hello");
+
+        Assert.Null(features);
+    }
 }

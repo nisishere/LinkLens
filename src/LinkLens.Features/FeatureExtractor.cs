@@ -2,6 +2,9 @@ namespace LinkLens.Features;
 
 public class FeatureExtractor
 {
+    private static readonly string[] SuspiciousWords =
+        { "login", "signin", "verify", "secure", "account", "update" };
+
     // Returns null if the text is not a usable http or https link.
     public UrlFeatures? Extract(string? input)
     {
@@ -30,11 +33,28 @@ public class FeatureExtractor
             || uri.HostNameType == UriHostNameType.IPv6;
         string[] labels = uri.IdnHost.Split('.', StringSplitOptions.RemoveEmptyEntries);
 
+        // A real web address has a dot, so a single word such as "hello" is rejected.
+        if (!isIpAddress && labels.Length < 2)
+        {
+            return null;
+        }
+
         UrlFeatures features = new UrlFeatures();
         features.Length = text.Length;
         features.HostIsIpAddress = isIpAddress;
         features.HasAtSymbol = uri.UserInfo.Length > 0;
         features.HasPunycode = labels.Any(label => label.StartsWith("xn--", StringComparison.OrdinalIgnoreCase));
+
+        // Punycode labels start with "xn--", so those hyphens are not counted.
+        features.HyphenCount = uri.Host.Split('.')
+            .Where(label => !label.StartsWith("xn--", StringComparison.OrdinalIgnoreCase))
+            .Sum(label => label.Count(c => c == '-'));
+
+        features.HasSuspiciousWord = SuspiciousWords.Any(
+            word => text.Contains(word, StringComparison.OrdinalIgnoreCase));
+
+        // Check what was actually pasted, not the "http://" added above.
+        features.UsesPlainHttp = input.Trim().StartsWith("http://", StringComparison.OrdinalIgnoreCase);
 
         // Simple version: treats the last two labels as the domain, so "example.co.uk" counts 1.
         if (!isIpAddress)

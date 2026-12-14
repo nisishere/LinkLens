@@ -7,4 +7,7 @@ public class UrlFeatures
     public bool HostIsIpAddress { get; set; }
     public bool HasAtSymbol { get; set; }
     public bool HasPunycode { get; set; }
+    public int HyphenCount { get; set; }
+    public bool HasSuspiciousWord { get; set; }
+    public bool UsesPlainHttp { get; set; }
 }
