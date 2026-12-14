@@ -15,7 +15,7 @@ reader.SetDelimiters(",");
 reader.HasFieldsEnclosedInQuotes = true;
 
 using StreamWriter writer = new StreamWriter(outputPath);
-writer.WriteLine("HostLength,SubdomainCount,HyphenCount,HostIsIpAddress,HasPunycode,HasSuspiciousWordInHost,Label,Host");
+writer.WriteLine("HostLength,SubdomainCount,HyphenCount,HostIsIpAddress,HasPunycode,HasSuspiciousWordInHost,IsPhishing,Host");
 
 // The first line holds the column names. Find the two we need.
 string[] header = reader.ReadFields()!;
@@ -41,7 +41,8 @@ while (!reader.EndOfData)
         ToNumber(features.HostIsIpAddress),
         ToNumber(features.HasPunycode),
         ToNumber(features.HasSuspiciousWordInHost),
-        row[labelColumn], // 1 = genuine, 0 = phishing
+        // The dataset uses 0 for phishing, so flip it: 1 = phishing.
+        ToNumber(row[labelColumn] == "0"),
         features.Host));
     written++;
 }
