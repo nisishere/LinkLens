@@ -18,6 +18,19 @@ export class App {
   protected readonly result = signal<CheckResult | null>(null);
   protected readonly error = signal('');
 
+  protected readonly examples = [
+    'https://google.com',
+    'http://192.168.1.1/login',
+    'https://paypal.com@secure-login-verify.example.com',
+  ];
+
+  protected riskLevel(score: number): string {
+    if (score >= 60) return 'High risk';
+    if (score >= 30) return 'Medium risk';
+    if (score > 0) return 'Low risk';
+    return 'No warning signs found';
+  }
+
   protected check(event: Event, url: string): void {
     event.preventDefault();
     this.result.set(null);

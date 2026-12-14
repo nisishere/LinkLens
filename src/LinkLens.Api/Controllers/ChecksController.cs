@@ -10,9 +10,12 @@ public class ChecksController : ControllerBase
 {
     private readonly FeatureExtractor _extractor;
 
-    public ChecksController(FeatureExtractor extractor)
+    private readonly RiskScorer _scorer;
+
+    public ChecksController(FeatureExtractor extractor, RiskScorer scorer)
     {
         _extractor = extractor;
+        _scorer = scorer;
     }
 
     [HttpPost]
@@ -24,11 +27,12 @@ public class ChecksController : ControllerBase
             return BadRequest(new { error = "Enter a valid http or https link." });
         }
 
-        // Step 1: hardcoded result. Step 3 replaces this with a rule-based score.
+        RiskResult risk = _scorer.Calculate(features);
+
         CheckResult result = new CheckResult();
         result.Url = request.Url!;
-        result.Score = 42;
-        result.Reasons.Add("Placeholder score. No checks are applied yet.");
+        result.Score = risk.Score;
+        result.Reasons = risk.Reasons;
 
         return Ok(result);
     }

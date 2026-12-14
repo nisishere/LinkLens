@@ -7,13 +7,25 @@
     <button type="submit">Check</button>
   </form>
 
+  <p>Try an example:</p>
+  <div class="examples">
+    @for (example of examples; track example) {
+      <button type="button" (click)="urlInput.value = example; check($event, example)">
+        {{ example }}
+      </button>
+    }
+  </div>
+
   @if (error()) {
     <p class="error" role="alert">{{ error() }}</p>
   }
 
   @if (result(); as r) {
     <section>
-      <h2>Risk score: {{ r.score }} / 100</h2>
+      <h2 [class.high]="r.score >= 60" [class.medium]="r.score >= 30 && r.score < 60">
+        {{ riskLevel(r.score) }}
+      </h2>
+      <p>Score: {{ r.score }} / 100</p>
       <ul>
         @for (reason of r.reasons; track reason) {
           <li>{{ reason }}</li>

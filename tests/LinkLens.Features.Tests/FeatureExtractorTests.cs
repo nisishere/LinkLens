@@ -94,4 +94,16 @@ public class FeatureExtractorTests
 
         Assert.Null(features);
     }
+
+    [Fact]
+    public void Ignores_leading_www()
+    {
+        UrlFeatures? withWww = _extractor.Extract("https://www.google.com");
+        UrlFeatures? without = _extractor.Extract("https://google.com");
+
+        Assert.NotNull(withWww);
+        Assert.NotNull(without);
+        Assert.Equal(without.Length, withWww.Length);
+        Assert.Equal(without.SubdomainCount, withWww.SubdomainCount);
+    }
 }

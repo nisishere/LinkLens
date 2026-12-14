@@ -3,3 +3,7 @@ form { display: flex; gap: 0.5rem; }
 input { flex: 1; padding: 0.6rem; }
 button { padding: 0.6rem 1.2rem; }
 .error { color: #b00020; }
+.examples { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.examples button { padding: 0.3rem 0.6rem; overflow-wrap: anywhere; text-align: left; }
+.high { color: #b00020; }
+.medium { color: #8a5300; }

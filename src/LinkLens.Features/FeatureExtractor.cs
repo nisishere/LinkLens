@@ -32,6 +32,14 @@ public class FeatureExtractor
         bool isIpAddress = uri.HostNameType == UriHostNameType.IPv4
             || uri.HostNameType == UriHostNameType.IPv6;
         string[] labels = uri.IdnHost.Split('.', StringSplitOptions.RemoveEmptyEntries);
+        int length = text.Length;
+
+        // "www." says nothing about risk, so drop it from the start of the host.
+        if (labels.Length > 0 && labels[0].Equals("www", StringComparison.OrdinalIgnoreCase))
+        {
+            labels = labels.Skip(1).ToArray();
+            length -= "www.".Length;
+        }
 
         // A real web address has a dot, so a single word such as "hello" is rejected.
         if (!isIpAddress && labels.Length < 2)
@@ -40,7 +48,7 @@ public class FeatureExtractor
         }
 
         UrlFeatures features = new UrlFeatures();
-        features.Length = text.Length;
+        features.Length = length;
         features.HostIsIpAddress = isIpAddress;
         features.HasAtSymbol = uri.UserInfo.Length > 0;
         features.HasPunycode = labels.Any(label => label.StartsWith("xn--", StringComparison.OrdinalIgnoreCase));

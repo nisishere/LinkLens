@@ -24,9 +24,9 @@ Open http://localhost:4200.
     cd web && npm test
 
 ## Status
-- [x] 1. Skeleton (API returns a hardcoded score)
-- [ ] 2. Feature extractor (started: 5 features, 5 tests)
-- [ ] 3. Rule-based score
+- [x] 1. Skeleton
+- [x] 2. Feature extractor
+- [x] 3. Rule-based score
 - [ ] 4. ML.NET model
 - [ ] 5. Redirects (with SSRF protection) and history
 - [ ] 6. Deploy and write up results
